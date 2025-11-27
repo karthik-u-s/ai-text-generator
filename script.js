@@ -9,10 +9,10 @@ btn.addEventListener('click', function() {
     if (!userMessage)
         return;
 
-    // Clear input
+    // Clear the input
     input.value = '';
 
-    // Send message to Gemini
+    // Send the user message to Gemini
     fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
     {
         method: "POST",
@@ -36,7 +36,7 @@ btn.addEventListener('click', function() {
             console.log(json);
             // Extract valuable information
             const responseText = json.candidates[0].content.parts[0].text;
-            // Add the response to the text box
+            // Add the response to the chat message box
             chatMessage.textContent = responseText;
         });
     });
